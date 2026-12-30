@@ -22,7 +22,6 @@ R("/welcome", "welcome"); R("/signup", "signup"); R("/otp", "otp"); R("/details"
 
 R("/home", "home", { tabs: true });
 R("/orders", "orders", { tabs: true });
-R("/offers", "offers", { tabs: true });
 R("/track", "track", { tabs: true });
 R("/account", "account", { tabs: true });
 
@@ -31,7 +30,7 @@ R("/partners/:type", "partners"); R("/partner/:id", "partner"); R("/cart", "cart
 R("/pay/:id", "pay"); R("/pay/:id/result", "pay-result");
 R("/order/:id", "order"); R("/order/:id/chat", "order-chat"); R("/order/:id/call", "order-call"); R("/order/:id/cancel", "order-cancel");
 R("/order/:id/rate", "order-rate"); R("/order/:id/report", "order-report"); R("/order/:id/receipt", "order-receipt"); R("/order/:id/share", "order-share");
-R("/offers/referral", "referral"); R("/favorites", "favorites"); R("/price-check", "price-check");
+R("/account/referral", "referral"); R("/favorites", "favorites"); R("/price-check", "price-check");
 R("/account/profile", "profile"); R("/account/addresses", "addresses"); R("/account/addresses/new", "address-new");
 R("/account/cards", "cards"); R("/account/cards/new", "card-new"); R("/account/security", "security"); R("/account/settings", "settings"); R("/account/delete", "delete-account");
 R("/help", "help"); R("/notifications", "notifications");
@@ -45,19 +44,20 @@ setGuard((path) => {
   return null;
 });
 
-// ---------- Tab bar: Home, Orders, Offers, Account. A Track tab joins the middle while an order is live (same idea as the mover Trip tab). ----------
+// ---------- Tab bar: Home, Orders, Account. A Track tab joins the middle while an order is live (same idea as the mover Trip tab). ----------
 const TABS = [
   { path: "/home", label: "Home", icon: "home" },
   { path: "/orders", label: "Orders", icon: "box" },
-  { path: "/offers", label: "Offers", icon: "gift" },
   { path: "/account", label: "Account", icon: "user" },
 ];
 const tabbar = document.getElementById("tabbar");
+// Set to true to show the Track tab while an order is live. Off for now: the owner wants to see the bar without it.
+const SHOW_TRACK_TAB = false;
 function paintTabs(path, visible) {
   tabbar.classList.toggle("hidden-tabs", !visible);
   const live = activeOrders().length;
   const unreadChat = Object.values(store.get().chatUnread || {}).reduce((a, b) => a + b, 0);
-  const tabs = live ? [...TABS.slice(0, 2), { path: "/track", label: "Track", icon: "nav", live }, ...TABS.slice(2)] : TABS;
+  const tabs = live && SHOW_TRACK_TAB ? [...TABS.slice(0, 2), { path: "/track", label: "Track", icon: "nav", live }, ...TABS.slice(2)] : TABS;
   tabbar.replaceChildren(...tabs.map((t) =>
     h("a", { href: "#" + t.path, "aria-current": path === t.path ? "page" : null }, html(icon(t.icon)), t.label, t.live ? h("span.badge.live", { "aria-label": t.live + " in progress" }) : null, t.live && unreadChat ? h("span.badge", { text: unreadChat, "aria-label": unreadChat + " new messages" }) : null)
   ));

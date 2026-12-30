@@ -24,3 +24,7 @@ Decisions made by the product owner while building the User app prototype, and t
 - B25 wrong-code lockout: confirm 3 tries and 10 minutes.
 - B26 receiver unreachable: confirm the 10 minute wait and who bears the fee.
 - Splash screen and editing a saved address: build now or later?
+
+## Offers removed from the nav (owner decision)
+
+Offers are not launching yet and do not need their own page. The Offers tab and page are gone. Tab bar: Home, Orders, Account (plus Track while an order is live). Favourites and Invite friends (`/account/referral`) are rows in Account. The welcome voucher shows as a plain banner on Home and is applied automatically at checkout. When offers launch, add a page then.
