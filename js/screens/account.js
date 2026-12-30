@@ -17,7 +17,7 @@ export default function () {
   return tabScreen({ mood: "ink", kick: "Account", small: "hello,", big: u.first_name || "you", body: h("div.stack.gap-4", {},
     h("button.card.row.gap-3", { type: "button", style: { textAlign: "left", width: "100%" }, onclick: () => go("/account/profile") }, h("span.mv-ava", { style: { width: "56px", height: "56px", fontSize: "20px" }, text: initials(`${u.first_name} ${u.last_name}`) }), h("div.grow", {}, h("b", { text: `${u.first_name} ${u.last_name}`.trim() }), h("div.small.muted", { text: u.email || u.phone })), html(icon("chevron", "chev"))),
     h("div.list", {}, row("pin", "Saved addresses", "Pickup and drop-off places", "/account/addresses"), row("wallet", "Cards", `${s.cards.length} saved`, "/account/cards")),
-    h("div.list", {}, row("star", "Favourites", "Your saved businesses", "/favorites"), row("gift", "Invite friends", `Earn ${naira(RULES.referralReward)} per friend`, "/account/referral")),
+    h("div.list", {}, row("star", "Favourites", "Your saved businesses", "/favorites"), row("gift", "Offers", "Vouchers and invite friends", "/account/offers")),
     h("div.list", {}, row("shield", "Security", "Password", "/account/security"), row("settings", "Settings", "Theme and notifications", "/account/settings"), row("help", "Help and contact", "Answers, call or chat", "/help")),
     h("div.list", {}, row("logout", "Log out", "", logout, ".tint-danger")))});
 }

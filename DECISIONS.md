@@ -27,4 +27,4 @@ Decisions made by the product owner while building the User app prototype, and t
 
 ## Offers removed from the nav (owner decision)
 
-Offers are not launching yet and do not need their own page. The Offers tab and page are gone. Tab bar: Home, Orders, Account (plus Track while an order is live). Favourites and Invite friends (`/account/referral`) are rows in Account. The welcome voucher shows as a plain banner on Home and is applied automatically at checkout. When offers launch, add a page then.
+Offers are not launching yet and do not need their own page. The Offers tab and page are gone. Tab bar: Home, Orders, Account (plus Track while an order is live). Favourites and Offers (`/account/offers`: voucher plus Invite friends) are rows in Account. The Track tab shows again while an order is live. The welcome voucher shows as a plain banner on Home and is applied automatically at checkout. When offers launch, add a page then.

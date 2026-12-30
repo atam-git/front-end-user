@@ -15,8 +15,8 @@ export default function (ctx) {
     const s = store.get(), live = activeOrders(), v = voucherInfo();
     const past = s.orders.filter((o) => !live.includes(o)).slice(0, 2);
     dyn.replaceChildren(...[
-      v.has_voucher ? h("div.voucher-banner", { style: { textAlign: "left", width: "100%" } }, html(icon("gift", "ico-lg")),
-        h("div.grow", {}, h("b", { text: `${naira(v.remaining)} welcome voucher` }), h("div.small", { text: "Applied for you at checkout. Nothing to enter." }))) : null
+      v.has_voucher ? h("button.voucher-banner", { type: "button", onclick: () => go("/account/offers"), style: { textAlign: "left", width: "100%" } }, html(icon("gift", "ico-lg")),
+        h("div.grow", {}, h("b", { text: `${naira(v.remaining)} welcome voucher` }), h("div.small", { text: "Applied for you at checkout. Nothing to enter." })), html(icon("chevron"))) : null
     ].filter(Boolean));
     recent.replaceChildren(...(past.length ? [h("div.section-title", { style: { margin: "0" }, text: "Recent" }), h("div.list", {}, ...past.map(orderRow))] : []));
   };

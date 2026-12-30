@@ -30,7 +30,7 @@ R("/partners/:type", "partners"); R("/partner/:id", "partner"); R("/cart", "cart
 R("/pay/:id", "pay"); R("/pay/:id/result", "pay-result");
 R("/order/:id", "order"); R("/order/:id/chat", "order-chat"); R("/order/:id/call", "order-call"); R("/order/:id/cancel", "order-cancel");
 R("/order/:id/rate", "order-rate"); R("/order/:id/report", "order-report"); R("/order/:id/receipt", "order-receipt"); R("/order/:id/share", "order-share");
-R("/account/referral", "referral"); R("/favorites", "favorites"); R("/price-check", "price-check");
+R("/account/offers", "offers"); R("/account/referral", "referral"); R("/favorites", "favorites"); R("/price-check", "price-check");
 R("/account/profile", "profile"); R("/account/addresses", "addresses"); R("/account/addresses/new", "address-new");
 R("/account/cards", "cards"); R("/account/cards/new", "card-new"); R("/account/security", "security"); R("/account/settings", "settings"); R("/account/delete", "delete-account");
 R("/help", "help"); R("/notifications", "notifications");
@@ -51,8 +51,8 @@ const TABS = [
   { path: "/account", label: "Account", icon: "user" },
 ];
 const tabbar = document.getElementById("tabbar");
-// Set to true to show the Track tab while an order is live. Off for now: the owner wants to see the bar without it.
-const SHOW_TRACK_TAB = false;
+// Track tab shows while an order is live. Set to false to hide it.
+const SHOW_TRACK_TAB = true;
 function paintTabs(path, visible) {
   tabbar.classList.toggle("hidden-tabs", !visible);
   const live = activeOrders().length;
