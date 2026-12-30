@@ -12,7 +12,7 @@ export function enablePullRefresh(app, phone, onHomeRefresh) {
   let list = null, y0 = 0, x0 = 0, dy = 0, busy = false;
 
   // Not from: form fields, sliders, photo slots, the trip sheet (it owns its gestures) and the swipe-to-confirm slider.
-  const NOT_HERE = "input, textarea, select, .slider, .slide, .photo-slot, .sheet-card, .grabber, .otp";
+  const NOT_HERE = "input, textarea, select, .slider, .slide, .photo-slot, .sheet, .grabber, .otp";
   // Any screen can be pulled. The nearest scrolling area decides: if it is not at its top, scroll instead. No scrolling area (welcome, maps): pull.
   const scroller = (el) => {
     if (el.closest(NOT_HERE)) return null;
